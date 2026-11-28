@@ -5,7 +5,7 @@
       "type": "Case study",
       "title": "How I built Delegate with Claude Code",
       "summary": "Constraints, the plan-fan-out-review loop, what the reviews and evals caught, and what is not done yet.",
-      "href": "https://github.com/LiamSDD/delegate/blob/main/docs/CASE_STUDY.md",
+      "href": "https://trydelegate.app/docs/case-study",
       "date": "",
       "fr": {
         "title": "Comment j'ai construit Delegate avec Claude Code (en anglais)",

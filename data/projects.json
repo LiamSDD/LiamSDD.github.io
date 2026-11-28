@@ -163,15 +163,11 @@
         },
         {
           "label": "Case study",
-          "href": "https://github.com/LiamSDD/delegate/blob/main/docs/CASE_STUDY.md"
-        },
-        {
-          "label": "Source",
-          "href": "https://github.com/LiamSDD/delegate"
+          "href": "https://trydelegate.app/docs/case-study"
         },
         {
           "label": "Architecture",
-          "href": "https://github.com/LiamSDD/delegate/blob/main/docs/ARCHITECTURE.md"
+          "href": "https://trydelegate.app/docs/architecture"
         }
       ],
       "footnote": "",

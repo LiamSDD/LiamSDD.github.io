@@ -166,6 +166,10 @@
           "href": "https://trydelegate.app/docs/case-study"
         },
         {
+          "label": "Source",
+          "href": "https://github.com/LiamSDD/delegate"
+        },
+        {
           "label": "Architecture",
           "href": "https://trydelegate.app/docs/architecture"
         }

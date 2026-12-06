@@ -15,12 +15,12 @@
     {
       "type": "Case study",
       "title": "Aegis: protecting game builds without punishing paying players",
-      "summary": "Software protection and licensing for games: the architecture at block level, the trade-offs between protection and player experience, and how a small team shipped it with AI-assisted development.",
+      "summary": "Software protection and licensing for games: the threat model, the defences by layer, authorized adversarial testing including AI-assisted attacks, and the trade-offs between protection and player experience.",
       "href": "/writing/aegis/",
       "date": "",
       "fr": {
         "title": "Aegis : protéger les jeux sans pénaliser les joueurs qui paient",
-        "summary": "Protection logicielle et gestion de licences pour jeux vidéo : l'architecture dans ses grandes lignes, les arbitrages entre protection et expérience des joueurs, et comment une petite équipe l'a livrée avec l'aide de l'IA."
+        "summary": "Protection logicielle et gestion de licences pour jeux vidéo : le modèle de menace, les défenses par couche, les tests offensifs autorisés, y compris des attaques assistées par l'IA, et les arbitrages entre protection et expérience des joueurs."
       }
     },
     {

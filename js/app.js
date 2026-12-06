@@ -527,10 +527,16 @@
       const m = /^([^.:;]{3,90}?[.:])\s/.exec(x);
       return m ? `<b class="a-lead">${esc(m[1])}</b> ${esc(x.slice(m[0].length))}` : esc(x);
     };
+    // Optional diagram per section, "figure": { src, alt, caption, width, height }, shown after the opening paragraphs.
+    const figure = (f) => (f && f.src ? `<figure class="a-fig">
+        <img src="${esc(asset(f.src))}" alt="${esc(f.alt)}"${f.width && f.height ? ` width="${esc(f.width)}" height="${esc(f.height)}"` : ""} loading="lazy" decoding="async">
+        ${f.caption ? `<figcaption class="caption">${esc(f.caption)}</figcaption>` : ""}
+      </figure>` : "");
     const sections = (a.sections || []).map((s) => `<section class="pp-section">
         <h2>${esc(s.heading)}</h2>
         ${paras(s.body)}
-        ${s.list ? `<ul>${s.list.map((x) => `<li>${item(x)}</li>`).join("")}</ul>` : ""}
+        ${figure(s.figure)}
+        ${s.list ?`<ul>${s.list.map((x) => `<li>${item(x)}</li>`).join("")}</ul>` : ""}
         ${paras(s.after)}
       </section>`).join("");
 

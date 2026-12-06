@@ -15,20 +15,20 @@
   "demo": "https://trydelegate.app",
   "stats": [
     {
+      "value": "8 yrs",
+      "label": "client and server security, since 2018"
+    },
+    {
       "value": "3,000+",
       "label": "licence activations with Aegis"
     },
     {
-      "value": "5",
-      "label": "products built and shipped"
-    },
-    {
-      "value": "~2 yrs",
-      "label": "engineering with coding agents daily"
+      "value": "3+ yrs",
+      "label": "working with AI agents daily"
     },
     {
       "value": "3,358",
-      "label": "tests across my open-source projects"
+      "label": "tests in my open-source projects"
     }
   ],
   "fr": {
@@ -40,16 +40,16 @@
     },
     "stats": [
       {
+        "value": "8 ans",
+        "label": "de sécurité client et serveur, depuis 2018"
+      },
+      {
         "value": "3 000+",
         "label": "activations de licence avec Aegis"
       },
       {
-        "value": "5",
-        "label": "produits conçus et lancés"
-      },
-      {
-        "value": "~2 ans",
-        "label": "de développement avec des agents IA"
+        "value": "3+ ans",
+        "label": "avec des agents IA au quotidien"
       },
       {
         "value": "3 358",

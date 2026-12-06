@@ -1,8 +1,8 @@
 {
   "_help": "Textes de l'interface en français. Mêmes clés que en.json. Les textes des projets sont dans data/projects.json, champ \"fr\" de chaque projet.",
   "meta": {
-    "title": "LiamSDD · Ingénieur IA (Applied AI Engineer)",
-    "description": "LiamSDD, ingénieur IA (Applied AI Engineer) et spécialiste Claude Code. Je livre rapidement de vrais produits avec des agents de code IA, dans un cadre de travail qui garde le code propre, testé et facile à relire. Disponible en télétravail, UE ou Canada.",
+    "title": "LiamSDD · Ingénieur sécurité applicative et infrastructure augmentée par l'IA",
+    "description": "LiamSDD, ingénieur sécurité applicative et infrastructure augmentée par l'IA : 8 ans à concevoir et défendre un produit commercial de protection logicielle et de licences, côté client comme côté serveur, éprouvé par des pentesteurs rémunérés et des attaques assistées par l'IA. Disponible en télétravail, UE ou Canada.",
     "project": "{name} · LiamSDD",
     "notFound": "Page introuvable · LiamSDD",
     "article": "{title} · LiamSDD"
@@ -23,9 +23,9 @@
     "status1": "Disponible",
     "status2": "Basé en France",
     "status3": "Full remote",
-    "role1": "Ingénieur IA (Applied AI Engineer)",
-    "role2": "spécialiste Claude Code",
-    "lede": "Je livre rapidement de vrais produits avec des agents de code IA, dans un cadre de travail qui garde le code propre, testé et facile à relire.",
+    "role1": "Ingénieur sécurité",
+    "role2": "Sécurité applicative et infrastructure, augmentée par l'IA",
+    "lede": "Je protège logiciels, serveurs et données. Pendant 8 ans, j'ai conçu, vendu et défendu mon propre produit de sécurité, qui a tenu face à des pentesteurs rémunérés et à des attaques assistées par l'IA.",
     "demo": "Essayer la démo Delegate",
     "github": "Profil GitHub",
     "stats": "En bref",
@@ -38,14 +38,18 @@
     "tools": "Outils open source",
     "also": "Également réalisés",
     "approach": "Ma méthode",
-    "approachDek": "L'IA écrit le code vite. La méthode le rend fiable.",
+    "approachDek": "La sécurité d'abord. L'IA me rend plus rapide ; les tests et les revues rendent le travail fiable.",
     "writing": "Articles",
     "writingDek": "Études de cas et retours d'expérience sur le développement avec des agents."
   },
   "approach": [
     {
-      "title": "Un cadre pour les agents",
-      "body": "Mes agents de code travaillent dans un cadre que j'ai conçu. Commandes risquées, fuites de secrets et affirmations non prouvées sont bloquées par du code, pas par un prompt."
+      "title": "La sécurité des deux côtés",
+      "body": "Le client est durci contre la modification et la rétro-ingénierie ; le serveur prend chaque décision de licence et de session. J'ai payé des pentesteurs et lancé des bug bounties sur mon propre produit, et fin 2025 et début 2026, il a tenu face à des attaques assistées par l'IA. L'IA lit mes logs, repère les tentatives de crack et teste mon code par fuzzing."
+    },
+    {
+      "title": "Des agents IA sous mes règles",
+      "body": "Plus de 3 ans avec des agents IA au quotidien. Mes agents automatisés et déployés tournent dans un cadre que j'ai écrit : commandes risquées, fuites de secrets et affirmations non prouvées sont bloquées par le code, pas par un prompt."
     },
     {
       "title": "Tests et vérification",
@@ -54,10 +58,6 @@
     {
       "title": "L'utilisateur au centre",
       "body": "Je pars de ce que les gens voient et attendent, puis je conçois des parcours simples et rapides."
-    },
-    {
-      "title": "La sécurité intégrée",
-      "body": "Protection côté client et serveur issue de mon propre packer commercial : virtualisation du code, anti-falsification, correction de failles, trafic chiffré et authentification complète avec clés validées côté serveur, sessions et HMAC. Acquis et appliqué en conditions réelles, sur de nombreuses itérations de builds commerciaux en production."
     }
   ],
   "card": {
@@ -83,7 +83,7 @@
     "Article": "Article"
   },
   "footer": {
-    "meta": "Ingénieur IA (Applied AI Engineer) · spécialiste Claude Code. Disponible : basé en France, télétravail, UE ou Canada.",
+    "meta": "Ingénieur sécurité applicative et infrastructure augmentée par l'IA. Disponible : basé en France, télétravail, UE ou Canada.",
     "github": "GitHub",
     "source": "Code source de ce site",
     "note": "HTML et CSS statiques. Aucun traceur, aucun cookie."

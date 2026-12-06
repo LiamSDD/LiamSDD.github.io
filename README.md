@@ -1,6 +1,6 @@
 # liamsdd.github.io
 
-Portfolio of LiamSDD, Applied AI Engineer and Claude Code specialist. Live at https://liamsdd.github.io.
+Portfolio of LiamSDD, AI-Powered Application & Infrastructure Security Engineer. Live at https://liamsdd.github.io.
 
 Plain HTML, CSS and a little JavaScript, served by GitHub Pages from `main`. No build step, no trackers, no cookies.
 

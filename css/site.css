@@ -724,6 +724,9 @@ a:hover > .arrow-r { transform: translateX(3px); }
 .a-body { max-width: 44rem; padding-block: var(--s-6) var(--s-7); }
 .a-links { margin-top: var(--s-5); }
 .a-lead { font-weight: 500; color: var(--fg); }
+/* Diagrams are black on white in both themes, framed like the videos. */
+.a-fig { margin-top: var(--s-3); }
+.a-fig img { width: 100%; height: auto; border-radius: var(--radius); background: #fff; outline: 1px solid var(--frame-line); outline-offset: -1px; }
 @media (max-width: 760px) {
   .pp-title:has(.a-title) { flex-direction: column; align-items: flex-start; }
   .kf-grid { grid-template-columns: minmax(0, 1fr); }

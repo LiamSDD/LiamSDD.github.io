@@ -7,8 +7,8 @@
       "name": "Aegis",
       "icon": "assets/icons/aegis.svg",
       "kind": "Security product · Founder",
-      "tagline": "Software protection and licensing for games and desktop apps.",
-      "summary": "Hardened C++ client, licence checks on the server, tested by paid pentesters, bug bounties and AI-assisted attacks. 3,000+ activations.",
+      "tagline": "Packer and server-side DRM that protected other companies' Windows games and apps.",
+      "summary": "Defended the apps it protected against cracking and reverse engineering in IDA, Ghidra, Binary Ninja, x64dbg and Process Hacker, while I defended its own servers. Tested by paid pentesters and AI-assisted attacks. 3,000+ activations.",
       "role": "Founder and security engineer, May 2018 to October 2026, building with engineers and experts from my network and selling through 4 resellers in France, Asia and the US.",
       "stackLabel": "Stack",
       "stack": [
@@ -78,8 +78,8 @@
       ],
       "fr": {
         "kind": "Produit de sécurité · Fondateur",
-        "tagline": "Protection logicielle et gestion de licences pour jeux vidéo et applications desktop.",
-        "summary": "Client C++ durci, licences vérifiées côté serveur, éprouvé par des pentesteurs rémunérés, des bug bounties et des attaques assistées par l'IA. Plus de 3 000 activations.",
+        "tagline": "Packer et DRM côté serveur qui protégeait les jeux et applications Windows d'autres entreprises.",
+        "summary": "Défendait les applications protégées contre le piratage et la rétro-ingénierie sous IDA, Ghidra, Binary Ninja, x64dbg et Process Hacker, pendant que je défendais ses serveurs. Éprouvé par des pentesteurs rémunérés et des attaques assistées par l'IA. Plus de 3 000 activations.",
         "role": "Fondateur et ingénieur sécurité, de mai 2018 à octobre 2026, avec des ingénieurs et des experts de mon réseau et 4 revendeurs en France, en Asie et aux États-Unis.",
         "numbers": [
           {

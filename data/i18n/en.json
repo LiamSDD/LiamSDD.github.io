@@ -33,7 +33,7 @@
   },
   "sections": {
     "work": "Work",
-    "workDek": "Products I founded and the tools I build them with.",
+    "workDek": "Products I built, shipped and ran, and the tools I build them with.",
     "workMeta": "{n} projects",
     "tools": "Open-source tools",
     "also": "Also built",

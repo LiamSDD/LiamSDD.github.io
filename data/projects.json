@@ -509,7 +509,7 @@
       ],
       "fr": {
         "kind": "Plugin Claude Code · Open source · Python",
-        "tagline": "Des garde-fous pour les agents de code IA.",
+        "tagline": "Des contrôles de sécurité pour les agents de code IA.",
         "summary": "Il bloque les commandes destructrices et les fuites de secrets, plafonne les coûts et oblige l'agent à prouver ce qu'il avance. Compatible avec 6 agents de code.",
         "role": "Auteur et mainteneur.",
         "stack": [
@@ -545,7 +545,7 @@
             "list": [
               "Chaque commande est analysée et vérifiée avant de s'exécuter, selon 27 règles qui donnent chacune une raison exploitable par l'agent.",
               "Les fichiers secrets sont illisibles, les identifiants ne peuvent pas être écrits dans le code et les logs sont expurgés.",
-              "Des garde-fous sur les tokens refusent les sorties inutiles et proposent à l'agent une voie moins coûteuse.",
+              "Des limites sur les tokens refusent les sorties inutiles et proposent à l'agent une voie moins coûteuse.",
               "Les limites que vous fixez sur la longueur des réponses, des prompts et sur le budget tiennent jusqu'à ce que vous les réinitialisiez.",
               "Chaque type de subagent est routé vers le bon modèle, avec un plafond sur le nombre qui tournent en parallèle.",
               "Les affirmations du type « tous les tests passent » sont confrontées à ce qui a réellement tourné."

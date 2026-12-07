@@ -7,9 +7,9 @@
       "name": "Aegis",
       "icon": "assets/icons/aegis.svg",
       "kind": "Security product · Founder",
-      "tagline": "Packer and server-side DRM that protected other companies' Windows games and apps.",
-      "summary": "Defended the apps it protected against cracking and reverse engineering in IDA, Ghidra, Binary Ninja, x64dbg and Process Hacker, while I defended its own servers. Tested by paid pentesters and AI-assisted attacks. 3,000+ activations.",
-      "role": "Founder and security engineer, May 2018 to October 2026, building with engineers and experts from my network and selling through 4 resellers in France, Asia and the US.",
+      "tagline": "Packer and server-side DRM, launched as Kube Packer, then Delta DRM, that protected other companies' Windows games and apps.",
+      "summary": "Defended the apps it protected against cracking and reverse engineering in IDA, Ghidra, Binary Ninja, x64dbg and Process Hacker, while I defended its own servers. Tested by paid pentesters, bug bounties and AI-assisted attacks; real attackers stopped live in production. 3,000+ activations.",
+      "role": "Founder and security engineer, May 2018 to October 2026, building with engineers and experts from my network and selling through 4 resellers on 3 continents (France, Asia and the US).",
       "stackLabel": "Stack",
       "stack": [
         "C++",
@@ -20,15 +20,15 @@
       "numbers": [
         {
           "value": "3,000+",
-          "label": "license activations"
+          "label": "end-user license activations"
+        },
+        {
+          "value": "4",
+          "label": "resellers on 3 continents"
         },
         {
           "value": "7",
           "label": "protection layers per build"
-        },
-        {
-          "value": "C/C++",
-          "label": "native protection engine"
         }
       ],
       "links": [
@@ -50,7 +50,7 @@
             "Hardware lock",
             "Anti-debug",
             "Integrity hash",
-            "Code virtualization",
+            "Code virtualization (custom ISA)",
             "String encryption",
             "Packing"
           ]
@@ -58,15 +58,16 @@
         {
           "heading": "Security",
           "body": [
-            "The client is treated as untrusted and the server holds the authority. On the client, the native C++ runtime adds integrity checks, user-mode anti-debugging, thread monitoring and targeted wiping of sensitive buffers, on top of a custom packer, code virtualization of the functions each developer picks, encryption at rest and polymorphic protection that changes with every build.",
-            "On the server: license validation and device binding, request checks, rate limiting, abuse tracking, IP allow-listing, row-level security on data access, encrypted, obfuscated traffic that only the inner server can decrypt, and server rotation so activated players keep playing through an incident. The cryptography is classical: elliptic-curve key agreement (X25519 and P-256), HMAC-based key derivation with separate encryption and authentication keys, a MAC checked before any decryption, KMAC and SHA-512.",
-            "Paid pentesters and bug bounties tested it. In late 2025 and early 2026, highly skilled pentesters used AI against the infrastructure, and it held up. I use AI on the defense side too: to analyze logs, classify crack attempts, review code and fuzz, with countermeasures built on top that respond to attackers in real time. My own monitoring tools detect attackers threatening Aegis and cut off their access before they get in."
+            "The client is treated as untrusted and the server holds the authority. Pentested from user mode by skilled attackers, the client resisted DMA and cold-boot attacks and EFI-signed drivers loaded at Windows startup and boot. Its code was virtualized on a custom instruction set (ISA), so attackers could neither pull plaintext from RAM nor trace it with a hypervisor. The native C++ runtime adds integrity checks, user-mode anti-debugging, thread monitoring and targeted wiping of sensitive buffers, on top of a custom packer, encryption at rest and polymorphic protection that changes with every build. I built it with hands-on experience of VMProtect Ultimate, Obsidium Premium and Enigma Protector.",
+            "On the server: license validation and device binding, request checks, rate limiting, abuse tracking, IP allow-listing, row-level security on data access, encrypted, obfuscated traffic that only the inner server can decrypt, and server rotation so activated players keep playing through an incident. The cryptography is classical and standard: AES-GCM, elliptic-curve key agreement (X25519 and P-256), HMAC-based key derivation with separate encryption and authentication keys, a MAC checked before any decryption, KMAC and SHA-512.",
+            "Paid pentesters and bug bounties tested it. In late 2025 and early 2026, highly skilled pentesters used AI against the infrastructure, and it held up. I use AI on the defense side too: to analyze logs, classify crack attempts, review code and fuzz, with countermeasures built on top that respond to attackers in real time.",
+            "In production, my AI agents and my client- and server-side monitoring tools stopped real attackers in real time: not only paid pentesters, but competitors and malicious actors trying to break in and sabotage the business, often heavily assisted by AI agents and jailbroken models stripped of their safeguards."
           ]
         },
         {
           "heading": "My role",
           "body": [
-            "Founder and security engineer, from May 2018 to October 2026, with help from a few engineers in my network. I designed and built the native protection engine in C and C++, the licensing server, and the React and Electron app developers use to protect a build. I secured the client and the servers, and coordinated 4 resellers, 2 in France, 1 in Asia and 1 in the US, through admin and reseller tooling."
+            "Founder and security engineer, from May 2018 to October 2026, with engineers and experts from my network. The product launched as Kube Packer, was renamed Delta DRM, then Aegis. I designed and built the native protection engine in C and C++, the licensing server, and the React and Electron app developers use to protect a build. I secured the client and the servers, and coordinated 4 resellers, 2 in France, 1 in Asia and 1 in the US, through admin and reseller tooling."
           ]
         },
         {
@@ -78,21 +79,21 @@
       ],
       "fr": {
         "kind": "Produit de sécurité · Fondateur",
-        "tagline": "Packer et DRM côté serveur qui protégeait les jeux et applications Windows d'autres entreprises.",
-        "summary": "Défendait les applications protégées contre le piratage et la rétro-ingénierie sous IDA, Ghidra, Binary Ninja, x64dbg et Process Hacker, pendant que je défendais ses serveurs. Éprouvé par des pentesteurs rémunérés et des attaques assistées par l'IA. Plus de 3 000 activations.",
-        "role": "Fondateur et ingénieur sécurité, de mai 2018 à octobre 2026, avec des ingénieurs et des experts de mon réseau et 4 revendeurs en France, en Asie et aux États-Unis.",
+        "tagline": "Packer et DRM côté serveur, lancé sous le nom Kube Packer, puis Delta DRM, qui protégeait les jeux et applications Windows d'autres entreprises.",
+        "summary": "Défendait les applications protégées contre le piratage et la rétro-ingénierie sous IDA, Ghidra, Binary Ninja, x64dbg et Process Hacker, pendant que je défendais ses serveurs. Éprouvé par des pentesteurs rémunérés, des bug bounties et des attaques assistées par l'IA ; de vrais attaquants stoppés en production. Plus de 3 000 activations.",
+        "role": "Fondateur et ingénieur sécurité, de mai 2018 à octobre 2026, avec des ingénieurs et des experts de mon réseau et 4 revendeurs sur 3 continents (France, Asie et États-Unis).",
         "numbers": [
           {
             "value": "3 000+",
             "label": "activations de licence"
           },
           {
-            "value": "7",
-            "label": "couches de protection par build"
+            "value": "4",
+            "label": "revendeurs sur 3 continents"
           },
           {
-            "value": "C/C++",
-            "label": "moteur de protection natif"
+            "value": "7",
+            "label": "couches de protection par build"
           }
         ],
         "footnote": "Code source privé.",
@@ -107,7 +108,7 @@
               "Verrouillage matériel",
               "Anti-debug",
               "Hash d'intégrité",
-              "Virtualisation du code",
+              "Virtualisation du code (ISA sur mesure)",
               "Chiffrement des chaînes",
               "Packing"
             ]
@@ -115,15 +116,16 @@
           {
             "heading": "Sécurité",
             "body": [
-              "Le client est traité comme non fiable, et c'est le serveur qui détient l'autorité. Côté client, le moteur natif en C++ ajoute des contrôles d'intégrité à l'exécution, de l'anti-debug en mode utilisateur, une surveillance des threads et l'effacement ciblé des tampons sensibles, en plus d'un packer maison, de la virtualisation des fonctions choisies par chaque développeur, du chiffrement au repos et d'une protection polymorphe qui change à chaque build.",
-              "Côté serveur : validation des licences et liaison à l'appareil, contrôle des requêtes, limitation de débit, suivi des abus, liste d'adresses IP autorisées, row-level security sur l'accès aux données, un trafic chiffré et obfusqué que seul le serveur interne peut déchiffrer, et une rotation des serveurs pour que les joueurs déjà activés continuent de jouer pendant un incident. La cryptographie est classique : échange de clés sur courbes elliptiques (X25519 et P-256), dérivation de clés à base de HMAC avec des clés distinctes pour le chiffrement et l'authentification, MAC vérifié avant tout déchiffrement, KMAC et SHA-512.",
-              "Aegis a été testé par des pentesteurs rémunérés et par des bug bounties. Fin 2025 et début 2026, des pentesteurs chevronnés ont attaqué l'infrastructure avec l'IA, et elle a tenu. J'utilise aussi l'IA en défense : pour analyser les logs, classer les tentatives de crack, relire le code et faire du fuzzing, avec des contre-mesures construites par-dessus qui répondent aux attaquants en temps réel. Mes propres outils de surveillance détectent les attaquants qui menacent Aegis et leur coupent l'accès avant qu'ils n'entrent."
+              "Le client est traité comme non fiable, et c'est le serveur qui détient l'autorité. Pentesté depuis le mode utilisateur par des attaquants aguerris, le client a résisté aux attaques DMA et cold boot et aux pilotes EFI signés chargés au démarrage de Windows. Son code était virtualisé sur un jeu d'instructions (ISA) sur mesure : impossible d'extraire du texte en clair de la RAM ou de le tracer avec un hyperviseur. Le moteur natif en C++ ajoute des contrôles d'intégrité à l'exécution, de l'anti-debug en mode utilisateur, une surveillance des threads et l'effacement ciblé des tampons sensibles, en plus d'un packer maison, du chiffrement au repos et d'une protection polymorphe qui change à chaque build. Je l'ai conçu avec une expérience concrète de VMProtect Ultimate, Obsidium Premium et Enigma Protector.",
+              "Côté serveur : validation des licences et liaison à l'appareil, contrôle des requêtes, limitation de débit, suivi des abus, liste d'adresses IP autorisées, row-level security sur l'accès aux données, un trafic chiffré et obfusqué que seul le serveur interne peut déchiffrer, et une rotation des serveurs pour que les joueurs déjà activés continuent de jouer pendant un incident. La cryptographie est classique et standard : AES-GCM, échange de clés sur courbes elliptiques (X25519 et P-256), dérivation de clés à base de HMAC avec des clés distinctes pour le chiffrement et l'authentification, MAC vérifié avant tout déchiffrement, KMAC et SHA-512.",
+              "Aegis a été testé par des pentesteurs rémunérés et par des bug bounties. Fin 2025 et début 2026, des pentesteurs chevronnés ont attaqué l'infrastructure avec l'IA, et elle a tenu. J'utilise aussi l'IA en défense : pour analyser les logs, classer les tentatives de crack, relire le code et faire du fuzzing, avec des contre-mesures construites par-dessus qui répondent aux attaquants en temps réel.",
+              "En production, mes agents IA et mes outils de surveillance côté client et serveur ont stoppé de vrais attaquants en temps réel : pas seulement des pentesteurs rémunérés, mais aussi des concurrents et des acteurs malveillants qui tentaient de s'introduire et de saboter l'activité, souvent fortement assistés par des agents IA et des modèles jailbreakés, débarrassés de leurs garde-fous."
             ]
           },
           {
             "heading": "Mon rôle",
             "body": [
-              "Fondateur et ingénieur sécurité, de mai 2018 à octobre 2026, avec l'aide de quelques ingénieurs de mon réseau. J'ai conçu et développé le moteur de protection natif en C et C++, le serveur de licences, et l'application React et Electron que les développeurs utilisent pour protéger un build. J'ai sécurisé le client et les serveurs, et coordonné 4 revendeurs (2 en France, 1 en Asie, 1 aux États-Unis) grâce à des outils d'administration dédiés."
+              "Fondateur et ingénieur sécurité, de mai 2018 à octobre 2026, avec des ingénieurs et des experts de mon réseau. Le produit a été lancé sous le nom Kube Packer, puis renommé Delta DRM, puis Aegis. J'ai conçu et développé le moteur de protection natif en C et C++, le serveur de licences, et l'application React et Electron que les développeurs utilisent pour protéger un build. J'ai sécurisé le client et les serveurs, et coordonné 4 revendeurs (2 en France, 1 en Asie, 1 aux États-Unis) grâce à des outils d'administration dédiés."
             ]
           },
           {
@@ -218,7 +220,7 @@
         {
           "heading": "Results",
           "list": [
-            "Company X-ray live eval: 81% pass (95% CI 57–93%, n=16), median 62 s, $0.",
+            "Company X-ray live eval: 81% pass (95% CI 57 to 93%, n=16), median 62 s, $0.",
             "Fork from any step: first new event in 0.2 s on the live site.",
             "Crawl engine: 150 pages in 15.5 s (was over 150 s), never more than 6 concurrent requests per host."
           ]
@@ -286,7 +288,7 @@
           {
             "heading": "Résultats",
             "list": [
-              "Eval en ligne de Company X-ray : 81 % de réussite (IC à 95 % : 57–93 %, n=16), médiane 62 s, 0 $.",
+              "Eval en ligne de Company X-ray : 81 % de réussite (IC à 95 % : 57 à 93 %, n=16), médiane 62 s, 0 $.",
               "Fork depuis n'importe quelle étape : premier nouvel événement en 0,2 s sur le site en ligne.",
               "Moteur de crawl : 150 pages en 15,5 s (contre plus de 150 s avant), jamais plus de 6 requêtes simultanées par hôte."
             ]

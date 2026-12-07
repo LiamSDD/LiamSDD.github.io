@@ -16,19 +16,19 @@
   "stats": [
     {
       "value": "8 yrs",
-      "label": "client and server security, since 2018"
+      "label": "one product, 2018 to 2026"
     },
     {
       "value": "3,000+",
-      "label": "license activations with Aegis"
+      "label": "end-user license activations"
     },
     {
-      "value": "3+ yrs",
-      "label": "working with AI agents daily"
+      "value": "4 resellers",
+      "label": "on 3 continents"
     },
     {
       "value": "3,358",
-      "label": "tests in my open-source projects"
+      "label": "tests in my open source"
     }
   ],
   "fr": {
@@ -40,20 +40,20 @@
     },
     "stats": [
       {
-        "value": "8 ans",
-        "label": "de sécurité client et serveur, depuis 2018"
+        "value": "8 ans",
+        "label": "un produit, de 2018 à 2026"
       },
       {
         "value": "3 000+",
-        "label": "activations de licence avec Aegis"
+        "label": "activations de licence"
       },
       {
-        "value": "3+ ans",
-        "label": "avec des agents IA au quotidien"
+        "value": "4 revendeurs",
+        "label": "sur 3 continents"
       },
       {
         "value": "3 358",
-        "label": "tests dans mes projets open source"
+        "label": "tests dans mon open source"
       }
     ]
   }

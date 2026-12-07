@@ -2,7 +2,7 @@
   "_help": "Interface copy in English (the default). fr.json has the same keys. Project copy lives in data/projects.json (French under each project's \"fr\" field).",
   "meta": {
     "title": "LiamSDD · AI-Powered Application & Infrastructure Security Engineer",
-    "description": "LiamSDD, AI-powered application and infrastructure security engineer: 8 years building and defending a commercial software protection and licensing product, on the client and the server, tested by paid pentesters and AI-assisted attacks. Open to work: based in France, remote, EU or Canada.",
+    "description": "LiamSDD, AI-powered application and infrastructure security engineer (Cyber Security · AI Engineer): 8 years building and defending a commercial software protection and licensing product, on the client and the server, tested by paid pentesters, bug bounties and AI-assisted attacks. Open to work: based in France, remote, EU or Canada.",
     "project": "{name} · LiamSDD",
     "notFound": "Not found · LiamSDD",
     "article": "{title} · LiamSDD"
@@ -23,9 +23,9 @@
     "status1": "Open to work",
     "status2": "Based in France",
     "status3": "Remote",
-    "role1": "Security Engineer",
-    "role2": "Application and infrastructure security, AI-powered",
-    "lede": "I protect software, servers and data, and for 8 years my work has held up against paid pentesters and AI-assisted attacks.",
+    "role1": "AI-Powered Application & Infrastructure Security Engineer",
+    "role2": "Cyber Security · AI Engineer",
+    "lede": "I protect servers, commercial infrastructures and software against skilled attackers of every kind, AI-assisted or not. From 2018 to 2026 I built, shipped and defended Aegis, tested by paid pentesters, bug bounties and AI-assisted attacks.",
     "demo": "Try the Delegate demo",
     "github": "GitHub profile",
     "stats": "Highlights",
@@ -33,31 +33,33 @@
   },
   "sections": {
     "work": "Work",
-    "workDek": "Products I built, shipped and ran, and the tools I build them with.",
+    "workDek": "Security first, then my broader engineering range: products I built, shipped and ran, and the tools I build them with.",
     "workMeta": "{n} projects",
     "tools": "Open-source tools",
     "also": "Also built",
     "approach": "How I work",
     "approachDek": "Security first. AI makes me faster; tests and reviews make the work trustworthy.",
     "writing": "Writing",
-    "writingDek": "Case studies and notes on building with agents."
+    "writingDek": "Case studies and notes on building with agents.",
+    "skills": "Core skills",
+    "skillsDek": "Security first, then the languages and platforms I build with."
   },
   "approach": [
     {
       "title": "Security on both sides",
-      "body": "The client is hardened against tampering and reverse engineering; the server makes every license and session decision. I paid pentesters and ran bug bounties on my own product, and in late 2025 and early 2026 it held up against AI-assisted attacks. AI reads my logs, flags crack attempts and fuzzes my code."
+      "body": "On the client, Aegis resisted DMA and cold-boot attacks and EFI-signed boot drivers, with its code virtualized on a custom instruction set (ISA). The server makes every license and session decision. Paid pentesters, bug bounties and AI-assisted attacks tested it, and in production my AI agents and monitoring tools stopped real attackers, competitors included, in real time."
     },
     {
-      "title": "AI agents under my rules",
-      "body": "3+ years working with AI agents every day. My automated, deployed agents run inside a harness I wrote: risky commands, leaked secrets and unproven claims are stopped by code, not by a prompt."
+      "title": "A fleet of AI agents, under my rules",
+      "body": "3+ years working with AI every day. I build, use and operate a fleet of AI agents that multiply my output. The ones I deploy run inside a harness I wrote: risky commands, leaked secrets and unproven claims are stopped by code, not by a prompt."
     },
     {
       "title": "Tests and verification",
       "body": "Tests first, small reviewable PRs, independent reviews and evals. Nothing is done until it's verified."
     },
     {
-      "title": "Users first",
-      "body": "I design from what people see and need, then build back to simple, fast flows."
+      "title": "Learning by doing",
+      "body": "Self-taught in security and coached by independent mentors. I learn in the field, by doing: whatever I don't know yet, I'm glad to learn. I work solo, in a team or leading one."
     }
   ],
   "card": {
@@ -83,7 +85,7 @@
     "Article": "Article"
   },
   "footer": {
-    "meta": "AI-Powered Application & Infrastructure Security Engineer. Open to work: based in France, remote, EU or Canada.",
+    "meta": "AI-Powered Application & Infrastructure Security Engineer · Cyber Security · AI Engineer. Open to work: based in France, remote, EU or Canada.",
     "github": "GitHub",
     "source": "Source of this site",
     "note": "Static HTML and CSS. No trackers, no cookies."
@@ -97,5 +99,39 @@
   "article": {
     "all": "All writing",
     "next": "Next case study"
-  }
+  },
+  "skills": [
+    {
+      "title": "Application security (AppSec)",
+      "items": "secure code review · fuzzing · authentication and sessions · license and DRM systems · prompt-injection defense"
+    },
+    {
+      "title": "Software protection",
+      "items": "anti-tamper · anti-debugging · custom packer · VMProtect · Obsidium · Enigma Protector · custom-ISA virtualization · DMA and cold-boot resistance · anti-hypervisor tracing · per-build polymorphism"
+    },
+    {
+      "title": "Infrastructure security",
+      "items": "server hardening · rate limiting · IP allow-listing · abuse detection · end-to-end encryption"
+    },
+    {
+      "title": "Cryptography",
+      "items": "AES-GCM · X25519 · P-256 · HMAC · KMAC · SHA-512 · post-quantum (PQC), familiar"
+    },
+    {
+      "title": "Detection and response",
+      "items": "real-time log analysis · crack-attempt classification · real-time incident response"
+    },
+    {
+      "title": "AI security and agents",
+      "items": "LLM and agent security · agent guardrails · tool-call policy engine · Claude Code · Claude API · OpenAI Codex · Google Antigravity · Kimi · MCP · multi-agent orchestration"
+    },
+    {
+      "title": "Languages",
+      "items": "C · C++ · TypeScript · JavaScript · Node.js · Python · PHP · SQL"
+    },
+    {
+      "title": "Data and platforms",
+      "items": "PostgreSQL · row-level security · MySQL · MongoDB · Supabase · Neon · Next.js · React · Electron · REST API · CI/CD"
+    }
+  ]
 }

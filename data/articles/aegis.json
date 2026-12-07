@@ -6,7 +6,7 @@
     "type": "Case study",
     "title": "Aegis: defending a packer and its servers against crackers and AI-assisted attacks",
     "description": "How I built and defended Aegis, software protection and licensing for games and desktop apps: the threat model, the defenses by layer, how it was tested, and the trade-offs that mattered.",
-    "lede": "How I built and defended software protection and licensing for games and desktop apps: the architecture at block level, the threat model, the defenses by layer, how it was tested, and the trade-offs that mattered.",
+    "lede": "How I built and defended software protection and licensing for games and desktop apps, from Kube Packer to Delta DRM to Aegis: the architecture at block level, the threat model, the defenses by layer, how it was tested, how real attackers were stopped, and the trade-offs that mattered.",
     "factsLabel": "Key facts",
     "facts": [
       [
@@ -18,16 +18,20 @@
         "May 2018 to October 2026"
       ],
       [
+        "Names",
+        "Kube Packer, then Delta DRM, then Aegis"
+      ],
+      [
         "Team",
-        "Me, with help from a few engineers in my network"
+        "Me, with engineers and experts from my network"
       ],
       [
         "Resellers",
-        "4: two in France, one in Asia, one in the US"
+        "4 on 3 continents: two in France, one in Asia, one in the US"
       ],
       [
         "Stack",
-        "C and C++ protection engine · licensing server · React and Electron app"
+        "C and C++ protection engine · PHP and TypeScript services · SQL databases · React and Electron app"
       ],
       [
         "Customers",
@@ -38,6 +42,10 @@
       [
         "3,000+",
         "end-user license activations"
+      ],
+      [
+        "4",
+        "resellers on 3 continents"
       ],
       [
         "7",
@@ -62,7 +70,8 @@
         "body": [
           "Aegis protects games and desktop apps against cracking and key sharing. A developer drops in an unprotected build and gets back a protected one, with licensing and anti-tamper built in.",
           "Each build ships with seven protection layers: license check, hardware lock, anti-debug, integrity hash, code virtualization, string encryption and packing. They are enforced on both the client and the server.",
-          "The design goal was that a developer can protect a build without becoming a reverse-engineering expert. No single layer is unbreakable. The point is to make cracking slow and to tie every copy to a real license, so the launch window holds."
+          "The design goal was that a developer can protect a build without becoming a reverse-engineering expert. No single layer is unbreakable. The point is to make cracking slow and to tie every copy to a real license, so the launch window holds.",
+          "The product launched as Kube Packer, was renamed Delta DRM, then Aegis. While building the packer, I worked hands-on with VMProtect Ultimate, Obsidium Premium and Enigma Protector, which shaped what I built myself."
         ]
       },
       {
@@ -90,10 +99,11 @@
           "API abuse: scripted or replayed requests against the licensing and session services.",
           "License sharing: one purchased key spread across many machines and accounts.",
           "Credential theft: stolen developer, reseller or player credentials used to issue or activate licenses.",
-          "Admin misuse: a privileged account, legitimate or compromised, used beyond its role."
+          "Admin misuse: a privileged account, legitimate or compromised, used beyond its role.",
+          "Competitors and malicious actors: real attackers trying to break in and sabotage the business, often heavily assisted by AI agents and jailbroken models stripped of their safeguards."
         ],
         "after": [
-          "Stronger adversaries with kernel or hardware access were part of the threat model too. I claim no result against them. The design answer is that the client is never trusted, so the decisions that matter stay on the server."
+          "Stronger adversaries were part of the threat model too. Skilled attackers pentested the client from user mode, and it resisted DMA and cold-boot attacks and EFI-signed drivers loaded at Windows startup and boot. The client code was virtualized on a custom instruction set (ISA), so attackers could neither pull plaintext from RAM nor trace it with a hypervisor. Even so, the client is never trusted: the decisions that matter stay on the server."
         ]
       },
       {
@@ -109,9 +119,9 @@
           "height": 576
         },
         "list": [
-          "Native client. Runtime integrity checks, user-mode anti-debugging, thread monitoring and targeted wiping of sensitive buffers, on top of a custom packer, code virtualization of the functions each developer picks, encryption at rest and polymorphic protection that changes with every build.",
+          "Native client. Code virtualized on a custom instruction set (ISA), with resistance to DMA and cold-boot attacks, EFI-signed boot drivers and hypervisor tracing. Runtime integrity checks, user-mode anti-debugging, thread monitoring and targeted wiping of sensitive buffers, on top of a custom packer, encryption at rest and polymorphic protection that changes with every build.",
           "Session and authentication. Server-side license validation and device binding, request checks, and encrypted, obfuscated traffic that only the inner server can decrypt.",
-          "Services and operations. Rate limiting, abuse tracking and IP allow-listing; row-level security policies on data access; separate tooling for admins and resellers; and my own monitoring tools, which detect attackers threatening Aegis and cut off their access before they get in. AI analyzes the logs and classifies crack attempts, and countermeasures built on top respond to attackers in real time."
+          "Services and operations. Rate limiting, abuse tracking and IP allow-listing; row-level security policies on data access; separate tooling for admins and resellers; and my own client- and server-side monitoring tools, which detect attackers threatening Aegis and cut off their access. AI analyzes the logs and classifies crack attempts, and countermeasures built on top respond to attackers in real time."
         ]
       },
       {
@@ -123,18 +133,26 @@
         ]
       },
       {
+        "heading": "Real attackers, in production",
+        "body": [
+          "Not every attacker asked permission. In production, my AI agents and my client- and server-side monitoring tools stopped real attackers in real time: not only paid pentesters, but competitors and malicious actors trying to break in and sabotage the business.",
+          "Those attackers were often heavily assisted by AI agents and jailbroken models stripped of their safeguards, as many attackers are today. That is where I learned to work under adversity and to take decisive action against real-world attackers. How they were detected and stopped stays off this page."
+        ]
+      },
+      {
         "heading": "Cryptography",
         "body": [
-          "The cryptography is classical and built from standard primitives:"
+          "The cryptography in production is classical and built from standard primitives:"
         ],
         "list": [
+          "Encryption: AES-GCM.",
           "Key agreement: elliptic-curve, with X25519 and P-256.",
           "Key derivation: HMAC-based, with separate keys for encryption and for authentication.",
           "Integrity first: the MAC is checked before anything is decrypted.",
           "Hashing and MACs: KMAC and SHA-512."
         ],
         "after": [
-          "None of this is post-quantum. A large quantum computer could break the elliptic-curve key agreement, while the symmetric parts (HMAC, KMAC, SHA-512) would stay strong. The design is ready for a post-quantum migration, but that migration is not done and I don't claim it."
+          "None of what shipped in Aegis is post-quantum. A large quantum computer could break the elliptic-curve key agreement, while the symmetric parts (HMAC, KMAC, SHA-512) would stay strong. I am familiar with post-quantum cryptography and with preparing infrastructure for that migration, but I don't claim a post-quantum deployment on Aegis."
         ]
       },
       {
@@ -143,6 +161,7 @@
           "Put the authority on the server. Any local check can eventually be patched; a license the server never validated stays worthless.",
           "Pay people to attack your product. Paid pentesters and bug bounties are a more honest measure than my own confidence.",
           "Assume attackers use AI, and use it back. In late 2025, highly skilled testers came at Aegis with AI, so the defense has to use it too.",
+          "Expect real attackers, not only testers. Competitors and malicious actors came with AI agents and jailbroken models; monitoring and fast, decisive response stopped them.",
           "Detection is part of the defense. Spotting an attacker early and cutting off their access is not an afterthought.",
           "Keep the cryptography standard and the claims honest. Well-known primitives, applied carefully, are easier to review and to migrate."
         ]
@@ -156,13 +175,13 @@
           "Virtualization costs performance. Virtualized code runs far slower than native code, and a virtualized render loop is something players feel at once. So developers choose which functions get virtualized: the code an attacker cares about, such as license logic, rather than frame-critical code. The protection is then only as strong as those choices, which makes the defaults and the guidance in the app as important as the engine.",
           "Anti-debug has to be weighed against false positives. A player's PC runs plenty of legitimate software, and a protection that misreads it hurts a paying customer, not a cracker. Every detection is a balance between how much it protects and what a wrong call would cost in crashes, support and refunds. A protection product that generates refunds has failed even if it was never cracked.",
           "A license-server incident must not lock out paying players. Server-side enforcement is what makes key sharing expensive, but it also puts the server in the path of someone launching a game they paid for. Aegis rotates license checks across servers, so during an incident, players who have already activated keep playing.",
-          "Every build is unique. Protection is fully polymorphic: no two builds share the same protected form, so work done against one release does not carry over to the next. The price is that a protected build cannot be regenerated from recorded inputs. Uniqueness was the priority, and each build is treated as the one artefact it is."
+          "Every build is unique. Protection is fully polymorphic: no two builds share the same protected form, so work done against one release does not carry over to the next. The price is that a protected build cannot be regenerated from recorded inputs. Uniqueness was the priority, and each build is treated as the one artifact it is."
         ]
       },
       {
         "heading": "How it was built",
         "body": [
-          "I was the founder and security engineer. From May 2018 to October 2026, I designed and built the native engine, the licensing server and the app, with help from a few engineers in my network, and coordinated 4 resellers in France, Asia and the US through admin and reseller tooling.",
+          "I was the founder and security engineer, self-taught in security and coached by independent mentors along the way. From May 2018 to October 2026, I designed and built the native engine, the licensing server and the app, with engineers and experts from my network, and coordinated 4 resellers in France, Asia and the US through admin and reseller tooling.",
           "In the later years, a team that small covering native code, a backend and a desktop app needed AI-assisted development to keep pace, and guardrails. When it helped, I worked with coding agents inside an early private version of my own harness, the one now open source as Claude Code Harness Pro Max. That meant hooks that block destructive commands and leaked secrets, written plans before changes, tests first, and nothing counted as done until a test or build had run.",
           "That discipline matters more in security code than anywhere else. A subtle bug in a license check is a free copy of the game, and a subtle bug in an anti-debug check is a crash on a customer's machine. The agents made code cheap to write. Reviews, tests and checks against real builds decided what shipped."
         ]
@@ -201,7 +220,7 @@
     "type": "Case study",
     "title": "Aegis : défendre un packer et ses serveurs face aux crackers et aux attaques assistées par l'IA",
     "description": "Comment j'ai construit et défendu Aegis, une solution de protection logicielle et de gestion de licences pour jeux vidéo et applications desktop : modèle de menace, défenses par couche, tests et arbitrages.",
-    "lede": "Comment j'ai construit et défendu une solution de protection logicielle et de gestion de licences pour jeux vidéo et applications desktop : l'architecture dans ses grandes lignes, le modèle de menace, les défenses par couche, les tests et les arbitrages qui ont compté.",
+    "lede": "Comment j'ai construit et défendu une solution de protection logicielle et de gestion de licences pour jeux vidéo et applications desktop, de Kube Packer à Delta DRM puis Aegis : l'architecture dans ses grandes lignes, le modèle de menace, les défenses par couche, les tests, les vrais attaquants stoppés et les arbitrages qui ont compté.",
     "factsLabel": "L'essentiel",
     "facts": [
       [
@@ -213,16 +232,20 @@
         "De mai 2018 à octobre 2026"
       ],
       [
+        "Noms",
+        "Kube Packer, puis Delta DRM, puis Aegis"
+      ],
+      [
         "Équipe",
-        "Moi, avec l'aide de quelques ingénieurs de mon réseau"
+        "Moi, avec des ingénieurs et des experts de mon réseau"
       ],
       [
         "Revendeurs",
-        "4 : deux en France, un en Asie, un aux États-Unis"
+        "4 sur 3 continents : deux en France, un en Asie, un aux États-Unis"
       ],
       [
         "Stack",
-        "Moteur de protection en C et C++ · serveur de licences · application React et Electron"
+        "Moteur de protection en C et C++ · services PHP et TypeScript · bases SQL · application React et Electron"
       ],
       [
         "Clients",
@@ -233,6 +256,10 @@
       [
         "3 000+",
         "activations de licence"
+      ],
+      [
+        "4",
+        "revendeurs sur 3 continents"
       ],
       [
         "7",
@@ -257,7 +284,8 @@
         "body": [
           "Aegis protège les jeux vidéo et les applications desktop contre le piratage et le partage de clés. Un développeur dépose un build non protégé et récupère un build protégé, avec licences et anti-falsification intégrés.",
           "Chaque build embarque sept couches de protection : vérification de licence, verrouillage matériel, anti-debug, hash d'intégrité, virtualisation du code, chiffrement des chaînes et packing. Elles sont appliquées côté client comme côté serveur.",
-          "L'objectif : qu'un développeur puisse protéger un build sans devenir expert en rétro-ingénierie. Aucune couche n'est inviolable à elle seule. Il s'agit de rendre le crack lent et de rattacher chaque copie à une vraie licence, pour que la fenêtre de lancement tienne."
+          "L'objectif : qu'un développeur puisse protéger un build sans devenir expert en rétro-ingénierie. Aucune couche n'est inviolable à elle seule. Il s'agit de rendre le crack lent et de rattacher chaque copie à une vraie licence, pour que la fenêtre de lancement tienne.",
+          "Le produit a été lancé sous le nom Kube Packer, puis renommé Delta DRM, puis Aegis. En construisant le packer, j'ai travaillé concrètement avec VMProtect Ultimate, Obsidium Premium et Enigma Protector, ce qui a façonné ce que j'ai construit moi-même."
         ]
       },
       {
@@ -285,10 +313,11 @@
           "L'abus d'API : des requêtes scriptées ou rejouées contre les services de licences et de sessions.",
           "Le partage de licences : une clé achetée une fois, diffusée sur de nombreuses machines et comptes.",
           "Le vol d'identifiants : ceux d'un développeur, d'un revendeur ou d'un joueur, utilisés pour émettre ou activer des licences.",
-          "L'abus d'un accès admin : un compte à privilèges, légitime ou compromis, utilisé au-delà de son rôle."
+          "L'abus d'un accès admin : un compte à privilèges, légitime ou compromis, utilisé au-delà de son rôle.",
+          "Les concurrents et les acteurs malveillants : de vrais attaquants qui tentaient de s'introduire et de saboter l'activité, souvent fortement assistés par des agents IA et des modèles jailbreakés, débarrassés de leurs garde-fous."
         ],
         "after": [
-          "Des adversaires plus puissants, avec un accès au noyau ou au matériel, faisaient aussi partie du modèle de menace. Je ne revendique aucun résultat face à eux. La réponse de conception : le client n'est jamais digne de confiance, donc les décisions qui comptent restent sur le serveur."
+          "Des adversaires plus puissants faisaient aussi partie du modèle de menace. Des attaquants aguerris ont pentesté le client depuis le mode utilisateur, et il a résisté aux attaques DMA et cold boot et aux pilotes EFI signés chargés au démarrage de Windows. Le code du client était virtualisé sur un jeu d'instructions (ISA) sur mesure : impossible d'extraire du texte en clair de la RAM ou de le tracer avec un hyperviseur. Malgré cela, le client n'est jamais digne de confiance : les décisions qui comptent restent sur le serveur."
         ]
       },
       {
@@ -304,9 +333,9 @@
           "height": 576
         },
         "list": [
-          "Client natif. Contrôles d'intégrité à l'exécution, anti-debug en mode utilisateur, surveillance des threads et effacement ciblé des tampons sensibles, en plus d'un packer maison, de la virtualisation des fonctions choisies par chaque développeur, du chiffrement au repos et d'une protection polymorphe qui change à chaque build.",
+          "Client natif. Code virtualisé sur un jeu d'instructions (ISA) sur mesure, avec une résistance aux attaques DMA et cold boot, aux pilotes EFI signés chargés au démarrage et au traçage par hyperviseur. Contrôles d'intégrité à l'exécution, anti-debug en mode utilisateur, surveillance des threads et effacement ciblé des tampons sensibles, en plus d'un packer maison, du chiffrement au repos et d'une protection polymorphe qui change à chaque build.",
           "Session et authentification. Validation des licences et liaison à l'appareil côté serveur, contrôle des requêtes, et un trafic chiffré et obfusqué que seul le serveur interne peut déchiffrer.",
-          "Services et exploitation. Limitation de débit, suivi des abus et liste d'adresses IP autorisées ; politiques de row-level security sur l'accès aux données ; des outils séparés pour les admins et les revendeurs ; et mes propres outils de surveillance, qui détectent les attaquants menaçant Aegis et leur coupent l'accès avant qu'ils n'entrent. L'IA analyse les logs et classe les tentatives de crack, et des contre-mesures construites par-dessus répondent aux attaquants en temps réel."
+          "Services et exploitation. Limitation de débit, suivi des abus et liste d'adresses IP autorisées ; politiques de row-level security sur l'accès aux données ; des outils séparés pour les admins et les revendeurs ; et mes propres outils de surveillance côté client et serveur, qui détectent les attaquants menaçant Aegis et leur coupent l'accès. L'IA analyse les logs et classe les tentatives de crack, et des contre-mesures construites par-dessus répondent aux attaquants en temps réel."
         ]
       },
       {
@@ -318,18 +347,26 @@
         ]
       },
       {
+        "heading": "De vrais attaquants, en production",
+        "body": [
+          "Tous les attaquants n'ont pas demandé la permission. En production, mes agents IA et mes outils de surveillance côté client et serveur ont stoppé de vrais attaquants en temps réel : pas seulement des pentesteurs rémunérés, mais aussi des concurrents et des acteurs malveillants qui tentaient de s'introduire et de saboter l'activité.",
+          "Ces attaquants étaient souvent fortement assistés par des agents IA et des modèles jailbreakés, débarrassés de leurs garde-fous, comme le sont beaucoup d'attaquants aujourd'hui. C'est là que j'ai appris à travailler dans l'adversité et à agir de façon décisive face à des attaquants réels. La façon dont ils ont été détectés et stoppés ne figure pas sur cette page."
+        ]
+      },
+      {
         "heading": "Cryptographie",
         "body": [
-          "La cryptographie est classique et repose sur des primitives standard :"
+          "La cryptographie en production est classique et repose sur des primitives standard :"
         ],
         "list": [
+          "Chiffrement : AES-GCM.",
           "Échange de clés : sur courbes elliptiques, avec X25519 et P-256.",
           "Dérivation de clés : à base de HMAC, avec des clés distinctes pour le chiffrement et pour l'authentification.",
           "L'intégrité d'abord : le MAC est vérifié avant tout déchiffrement.",
           "Hachage et MAC : KMAC et SHA-512."
         ],
         "after": [
-          "Rien de tout cela n'est post-quantique. Un ordinateur quantique de grande taille pourrait casser l'échange de clés sur courbes elliptiques, alors que les parties symétriques (HMAC, KMAC, SHA-512) resteraient solides. La conception est prête pour une migration post-quantique, mais cette migration n'est pas faite et je ne la revendique pas."
+          "Rien de ce qui a été livré dans Aegis n'est post-quantique. Un ordinateur quantique de grande taille pourrait casser l'échange de clés sur courbes elliptiques, alors que les parties symétriques (HMAC, KMAC, SHA-512) resteraient solides. Je suis à l'aise avec la cryptographie post-quantique et avec la préparation d'une infrastructure à cette migration, mais je ne revendique aucun déploiement post-quantique sur Aegis."
         ]
       },
       {
@@ -338,6 +375,7 @@
           "Mettre l'autorité sur le serveur. Tout contrôle local finit par pouvoir être patché ; une licence que le serveur n'a jamais validée ne vaut rien.",
           "Payer des gens pour attaquer son produit. Les pentesteurs rémunérés et les bug bounties mesurent la sécurité plus honnêtement que ma propre confiance.",
           "Partir du principe que les attaquants utilisent l'IA, et l'utiliser en retour. Fin 2025, des testeurs chevronnés ont attaqué Aegis avec l'IA : la défense doit s'en servir aussi.",
+          "S'attendre à de vrais attaquants, pas seulement à des testeurs. Concurrents et acteurs malveillants sont venus avec des agents IA et des modèles jailbreakés ; la surveillance et une réponse rapide et décisive les ont stoppés.",
           "La détection fait partie de la défense. Repérer un attaquant tôt et lui couper l'accès n'a rien d'un ajout de dernière minute.",
           "Une cryptographie standard, des affirmations honnêtes. Des primitives connues, appliquées avec soin, sont plus faciles à relire et à faire migrer."
         ]
@@ -357,7 +395,7 @@
       {
         "heading": "Comment il a été construit",
         "body": [
-          "J'étais fondateur et ingénieur sécurité. De mai 2018 à octobre 2026, j'ai conçu et développé le moteur natif, le serveur de licences et l'application, avec l'aide de quelques ingénieurs de mon réseau, et coordonné 4 revendeurs en France, en Asie et aux États-Unis grâce à des outils d'administration dédiés.",
+          "J'étais fondateur et ingénieur sécurité, autodidacte en sécurité et accompagné en chemin par des mentors indépendants. De mai 2018 à octobre 2026, j'ai conçu et développé le moteur natif, le serveur de licences et l'application, avec des ingénieurs et des experts de mon réseau, et coordonné 4 revendeurs en France, en Asie et aux États-Unis grâce à des outils d'administration dédiés.",
           "Les dernières années, une équipe aussi réduite, qui couvrait à la fois du code natif, un backend et une application desktop, avait besoin du développement assisté par IA pour tenir le rythme, et de règles de sécurité strictes. Quand c'était utile, j'ai travaillé avec des agents de code dans une première version privée de mon propre cadre de travail, celui qui est aujourd'hui open source sous le nom Claude Code Harness Pro Max : des hooks qui bloquent les commandes destructrices et les fuites de secrets, un plan écrit avant chaque changement, les tests d'abord, et rien de terminé tant qu'un test ou un build n'a pas tourné.",
           "Cette rigueur compte encore plus dans du code de sécurité. Un bug subtil dans une vérification de licence, c'est une copie gratuite du jeu ; un bug subtil dans l'anti-debug, c'est un plantage chez un client. Les agents ont rendu le code bon marché à écrire. Ce sont les revues, les tests et les essais sur de vrais builds qui ont décidé de ce qui partait en production."
         ]

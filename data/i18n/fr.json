@@ -1,8 +1,8 @@
 {
   "_help": "Textes de l'interface en français. Mêmes clés que en.json. Les textes des projets sont dans data/projects.json, champ \"fr\" de chaque projet.",
   "meta": {
-    "title": "LiamSDD · Ingénieur sécurité applicative et infrastructure, défense renforcée par des agents IA de pointe",
-    "description": "LiamSDD, Ingénieur sécurité applicative et infrastructure, défense renforcée par des agents IA de pointe : 8 ans à concevoir et défendre un produit commercial de protection logicielle et de licences, côté client comme côté serveur, éprouvé par des pentesteurs rémunérés et des attaques assistées par l'IA. Disponible en télétravail, UE ou Canada.",
+    "title": "LiamSDD · Ingénieur sécurité applicative et infrastructure augmentée par l'IA",
+    "description": "LiamSDD, ingénieur sécurité applicative et infrastructure augmentée par l'IA (Cyber Security · AI Engineer) : 8 ans à concevoir et défendre un produit commercial de protection logicielle et de licences, côté client comme côté serveur, éprouvé par des pentesteurs rémunérés, des bug bounties et des attaques assistées par l'IA. Disponible en télétravail, UE ou Canada.",
     "project": "{name} · LiamSDD",
     "notFound": "Page introuvable · LiamSDD",
     "article": "{title} · LiamSDD"
@@ -23,9 +23,9 @@
     "status1": "Disponible",
     "status2": "Basé en France",
     "status3": "Full remote",
-    "role1": "Ingénieur sécurité",
-    "role2": "Sécurité applicative et infrastructure, augmentée par l'IA",
-    "lede": "Je protège logiciels, serveurs et données, et depuis 8 ans mon travail tient face à des pentesteurs rémunérés et à des attaques assistées par l'IA.",
+    "role1": "Ingénieur sécurité applicative et infrastructure augmentée par l'IA",
+    "role2": "Cyber Security · AI Engineer",
+    "lede": "Je protège serveurs, infrastructures commerciales et logiciels contre tous les attaquants aguerris, assistés par l'IA ou non. De 2018 à 2026, j'ai conçu, lancé et défendu Aegis, éprouvé par des pentesteurs rémunérés, des bug bounties et des attaques assistées par l'IA.",
     "demo": "Essayer la démo Delegate",
     "github": "Profil GitHub",
     "stats": "En bref",
@@ -33,31 +33,33 @@
   },
   "sections": {
     "work": "Projets",
-    "workDek": "Les produits que j'ai conçus, lancés et exploités, et les outils qui me servent à les construire.",
+    "workDek": "La sécurité d'abord, puis l'étendue de mon travail d'ingénieur : les produits que j'ai conçus, lancés et exploités, et les outils qui me servent à les construire.",
     "workMeta": "{n} projets",
     "tools": "Outils open source",
     "also": "Également réalisés",
     "approach": "Ma méthode",
     "approachDek": "La sécurité d'abord. L'IA me rend plus rapide ; les tests et les revues rendent le travail fiable.",
     "writing": "Articles",
-    "writingDek": "Études de cas et retours d'expérience sur le développement avec des agents."
+    "writingDek": "Études de cas et retours d'expérience sur le développement avec des agents.",
+    "skills": "Compétences clés",
+    "skillsDek": "La sécurité d'abord, puis les langages et les plateformes avec lesquels je construis."
   },
   "approach": [
     {
       "title": "La sécurité des deux côtés",
-      "body": "Le client est durci contre la modification et la rétro-ingénierie ; le serveur prend chaque décision de licence et de session. J'ai payé des pentesteurs et lancé des bug bounties sur mon propre produit, et fin 2025 et début 2026, il a tenu face à des attaques assistées par l'IA. L'IA lit mes logs, repère les tentatives de crack et teste mon code par fuzzing."
+      "body": "Côté client, Aegis a résisté aux attaques DMA et cold boot et aux pilotes EFI signés chargés au démarrage, avec un code virtualisé sur un jeu d'instructions (ISA) sur mesure. Le serveur prend chaque décision de licence et de session. Des pentesteurs rémunérés, des bug bounties et des attaques assistées par l'IA l'ont mis à l'épreuve, et en production, mes agents IA et mes outils de surveillance ont stoppé de vrais attaquants, concurrents compris, en temps réel."
     },
     {
-      "title": "Des agents IA sous mes règles",
-      "body": "Plus de 3 ans avec des agents IA au quotidien. Mes agents automatisés et déployés tournent dans un cadre que j'ai écrit : commandes risquées, fuites de secrets et affirmations non prouvées sont bloquées par le code, pas par un prompt."
+      "title": "Une flotte d'agents IA, sous mes règles",
+      "body": "Plus de 3 ans avec l'IA au quotidien. Je construis, utilise et opère une flotte d'agents IA qui démultiplient ma production. Ceux que je déploie tournent dans un cadre que j'ai écrit : commandes risquées, fuites de secrets et affirmations non prouvées sont bloquées par le code, pas par un prompt."
     },
     {
       "title": "Tests et vérification",
       "body": "Tests d'abord, petites PR faciles à relire, revues indépendantes et evals : rien n'est terminé tant que ce n'est pas vérifié."
     },
     {
-      "title": "L'utilisateur au centre",
-      "body": "Je pars de ce que les gens voient et attendent, puis je conçois des parcours simples et rapides."
+      "title": "Apprendre en faisant",
+      "body": "Autodidacte en sécurité, accompagné par des mentors indépendants. J'apprends sur le terrain, en faisant : ce que je ne sais pas encore, je suis ravi de l'apprendre. Je travaille seul, en équipe ou à sa tête."
     }
   ],
   "card": {
@@ -83,7 +85,7 @@
     "Article": "Article"
   },
   "footer": {
-    "meta": "Ingénieur sécurité applicative et infrastructure, défense renforcée par des agents IA de pointe. Disponible : basé en France, télétravail, UE ou Canada.",
+    "meta": "Ingénieur sécurité applicative et infrastructure augmentée par l'IA · Cyber Security · AI Engineer. Disponible : basé en France, télétravail, UE ou Canada.",
     "github": "GitHub",
     "source": "Code source de ce site",
     "note": "HTML et CSS statiques. Aucun traceur, aucun cookie."
@@ -97,5 +99,39 @@
   "article": {
     "all": "Tous les articles",
     "next": "Étude de cas suivante"
-  }
+  },
+  "skills": [
+    {
+      "title": "Sécurité applicative (AppSec)",
+      "items": "revue de code sécurité · fuzzing · authentification et sessions · systèmes de licences et DRM · défense contre l'injection de prompt"
+    },
+    {
+      "title": "Protection logicielle",
+      "items": "anti-falsification · anti-débogage · packer sur mesure · VMProtect · Obsidium · Enigma Protector · virtualisation sur ISA sur mesure · résistance DMA et cold boot · anti-traçage par hyperviseur · builds polymorphes"
+    },
+    {
+      "title": "Sécurité de l'infrastructure",
+      "items": "durcissement des serveurs · limitation de débit · liste d'adresses IP autorisées · détection des abus · chiffrement de bout en bout"
+    },
+    {
+      "title": "Cryptographie",
+      "items": "AES-GCM · X25519 · P-256 · HMAC · KMAC · SHA-512 · post-quantique (PQC), à l'aise"
+    },
+    {
+      "title": "Détection et réponse",
+      "items": "analyse des journaux en temps réel · classification des tentatives de crack · réponse à incident en temps réel"
+    },
+    {
+      "title": "Sécurité IA et agents",
+      "items": "sécurité des LLM et des agents · garde-fous pour agents · règles appliquées à chaque appel d'outil · Claude Code · API Claude · OpenAI Codex · Google Antigravity · Kimi · MCP · orchestration multi-agents"
+    },
+    {
+      "title": "Langages",
+      "items": "C · C++ · TypeScript · JavaScript · Node.js · Python · PHP · SQL"
+    },
+    {
+      "title": "Données et plateformes",
+      "items": "PostgreSQL · row-level security · MySQL · MongoDB · Supabase · Neon · Next.js · React · Electron · API REST · CI/CD"
+    }
+  ]
 }

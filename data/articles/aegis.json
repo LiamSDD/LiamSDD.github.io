@@ -4,7 +4,7 @@
   "icon": "assets/icons/aegis.svg",
   "en": {
     "type": "Case study",
-    "title": "Aegis: protecting game builds without punishing paying players",
+    "title": "Aegis: defending a packer and its servers against crackers and AI-assisted attacks",
     "description": "How I built and defended Aegis, software protection and licensing for games and desktop apps: the threat model, the defences by layer, how it was tested, and the trade-offs that mattered.",
     "lede": "How I built and defended software protection and licensing for games and desktop apps: the architecture at block level, the threat model, the defences by layer, how it was tested, and the trade-offs that mattered.",
     "factsLabel": "Key facts",
@@ -199,7 +199,7 @@
   },
   "fr": {
     "type": "Case study",
-    "title": "Aegis : protéger les jeux sans pénaliser les joueurs qui paient",
+    "title": "Aegis : défendre un packer et ses serveurs face aux crackers et aux attaques assistées par l'IA",
     "description": "Comment j'ai construit et défendu Aegis, une solution de protection logicielle et de gestion de licences pour jeux vidéo et applications desktop : modèle de menace, défenses par couche, tests et arbitrages.",
     "lede": "Comment j'ai construit et défendu une solution de protection logicielle et de gestion de licences pour jeux vidéo et applications desktop : l'architecture dans ses grandes lignes, le modèle de menace, les défenses par couche, les tests et les arbitrages qui ont compté.",
     "factsLabel": "L'essentiel",

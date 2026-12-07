@@ -14,12 +14,12 @@
     },
     {
       "type": "Case study",
-      "title": "Aegis: protecting game builds without punishing paying players",
+      "title": "Aegis: defending a packer and its servers against crackers and AI-assisted attacks",
       "summary": "Software protection and licensing for games: the threat model, the defences by layer, authorized adversarial testing including AI-assisted attacks, and the trade-offs between protection and player experience.",
       "href": "/writing/aegis/",
       "date": "",
       "fr": {
-        "title": "Aegis : protéger les jeux sans pénaliser les joueurs qui paient",
+        "title": "Aegis : défendre un packer et ses serveurs face aux crackers et aux attaques assistées par l'IA",
         "summary": "Protection logicielle et gestion de licences pour jeux vidéo : le modèle de menace, les défenses par couche, les tests offensifs autorisés, y compris des attaques assistées par l'IA, et les arbitrages entre protection et expérience des joueurs."
       }
     },

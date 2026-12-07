@@ -45,7 +45,7 @@
   "approach": [
     {
       "title": "Security on both sides",
-      "body": "The client is hardened against tampering and reverse engineering; the server makes every licence and session decision. I paid pentesters and ran bug bounties on my own product, and in late 2025 and early 2026 it held up against AI-assisted attacks. AI reads my logs, flags crack attempts and fuzzes my code."
+      "body": "The client is hardened against tampering and reverse engineering; the server makes every license and session decision. I paid pentesters and ran bug bounties on my own product, and in late 2025 and early 2026 it held up against AI-assisted attacks. AI reads my logs, flags crack attempts and fuzzes my code."
     },
     {
       "title": "AI agents under my rules",

@@ -15,7 +15,7 @@
     {
       "type": "Case study",
       "title": "Aegis: defending a packer and its servers against crackers and AI-assisted attacks",
-      "summary": "Software protection and licensing for games: the threat model, the defences by layer, authorized adversarial testing including AI-assisted attacks, and the trade-offs between protection and player experience.",
+      "summary": "Software protection and licensing for games: the threat model, the defenses by layer, authorized adversarial testing including AI-assisted attacks, and the trade-offs between protection and player experience.",
       "href": "/writing/aegis/",
       "date": "",
       "fr": {

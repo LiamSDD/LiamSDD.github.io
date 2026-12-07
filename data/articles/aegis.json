@@ -5,8 +5,8 @@
   "en": {
     "type": "Case study",
     "title": "Aegis: defending a packer and its servers against crackers and AI-assisted attacks",
-    "description": "How I built and defended Aegis, software protection and licensing for games and desktop apps: the threat model, the defences by layer, how it was tested, and the trade-offs that mattered.",
-    "lede": "How I built and defended software protection and licensing for games and desktop apps: the architecture at block level, the threat model, the defences by layer, how it was tested, and the trade-offs that mattered.",
+    "description": "How I built and defended Aegis, software protection and licensing for games and desktop apps: the threat model, the defenses by layer, how it was tested, and the trade-offs that mattered.",
+    "lede": "How I built and defended software protection and licensing for games and desktop apps: the architecture at block level, the threat model, the defenses by layer, how it was tested, and the trade-offs that mattered.",
     "factsLabel": "Key facts",
     "facts": [
       [
@@ -37,7 +37,7 @@
     "numbers": [
       [
         "3,000+",
-        "end-user licence activations"
+        "end-user license activations"
       ],
       [
         "7",
@@ -52,17 +52,17 @@
           "Smaller studios face three problems at once:"
         ],
         "list": [
-          "Cracking: the executable is patched so that licence checks are skipped.",
+          "Cracking: the executable is patched so that license checks are skipped.",
           "Key sharing: one purchased key ends up activating many machines.",
-          "Tooling cost: commercial protection suites are priced and built for large publishers, so an independent developer who wants more than a single licence check usually ends up building it."
+          "Tooling cost: commercial protection suites are priced and built for large publishers, so an independent developer who wants more than a single license check usually ends up building it."
         ]
       },
       {
         "heading": "The product",
         "body": [
           "Aegis protects games and desktop apps against cracking and key sharing. A developer drops in an unprotected build and gets back a protected one, with licensing and anti-tamper built in.",
-          "Each build ships with seven protection layers: licence check, hardware lock, anti-debug, integrity hash, code virtualisation, string encryption and packing. They are enforced on both the client and the server.",
-          "The design goal was that a developer can protect a build without becoming a reverse-engineering expert. No single layer is unbreakable. The point is to make cracking slow and to tie every copy to a real licence, so the launch window holds."
+          "Each build ships with seven protection layers: license check, hardware lock, anti-debug, integrity hash, code virtualization, string encryption and packing. They are enforced on both the client and the server.",
+          "The design goal was that a developer can protect a build without becoming a reverse-engineering expert. No single layer is unbreakable. The point is to make cracking slow and to tie every copy to a real license, so the launch window holds."
         ]
       },
       {
@@ -71,8 +71,8 @@
           "Three blocks, kept deliberately simple:"
         ],
         "list": [
-          "The developer app (React and Electron). This is where a developer picks a build, chooses which protections apply and manages licences and releases. It is a few clear choices, not a configuration language.",
-          "The protection service. Protection runs server-side, on the native engine written in C and C++: a custom packer, code virtualisation, encryption at rest and per-build stubs. The developer's machine never runs the protection pipeline itself.",
+          "The developer app (React and Electron). This is where a developer picks a build, chooses which protections apply and manages licenses and releases. It is a few clear choices, not a configuration language.",
+          "The protection service. Protection runs server-side, on the native engine written in C and C++: a custom packer, code virtualization, encryption at rest and per-build stubs. The developer's machine never runs the protection pipeline itself.",
           "The licensing server. It validates activations, binds each one to hardware and lets a developer revoke a key that has been shared or leaked. Because the server enforces these rules as well as the client, patching the client is not enough to make a copy legitimate."
         ],
         "after": [
@@ -85,11 +85,11 @@
           "Aegis ships inside games that run on machines I don't control, so the starting assumption is that anyone can take the client apart. I designed against these attacker classes:"
         ],
         "list": [
-          "Opportunistic patching: someone edits the executable to skip a licence check, then shares the result.",
+          "Opportunistic patching: someone edits the executable to skip a license check, then shares the result.",
           "User-mode reverse engineering: debuggers, memory inspection and tracing from an ordinary user account, to understand the protection or strip it.",
           "API abuse: scripted or replayed requests against the licensing and session services.",
-          "Licence sharing: one purchased key spread across many machines and accounts.",
-          "Credential theft: stolen developer, reseller or player credentials used to issue or activate licences.",
+          "License sharing: one purchased key spread across many machines and accounts.",
+          "Credential theft: stolen developer, reseller or player credentials used to issue or activate licenses.",
           "Admin misuse: a privileged account, legitimate or compromised, used beyond its role."
         ],
         "after": [
@@ -97,21 +97,21 @@
         ]
       },
       {
-        "heading": "Defences",
+        "heading": "Defenses",
         "body": [
-          "One rule sits behind every layer: the client is treated as untrusted, and the server holds the authority. Local checks make an attack slower and more expensive; the server decides what counts as a valid licence, session or request."
+          "One rule sits behind every layer: the client is treated as untrusted, and the server holds the authority. Local checks make an attack slower and more expensive; the server decides what counts as a valid license, session or request."
         ],
         "figure": {
           "src": "assets/aegis-architecture.svg",
-          "alt": "Architecture diagram at block level. Above a thick trust-boundary line, the client zone holds the protected client on the player's machine, with the note: local checks support the defence; they don't hold the authority. Encrypted traffic crosses the boundary to the edge (request checks, rate limiting, abuse tracking), then to the core services (licence validation, device binding, sessions) and the data (row-level security). Monitoring covers all services. Admin tooling for admins and resellers reaches the core services by a separate path.",
+          "alt": "Architecture diagram at block level. Above a thick trust-boundary line, the client zone holds the protected client on the player's machine, with the note: local checks support the defense; they don't hold the authority. Encrypted traffic crosses the boundary to the edge (request checks, rate limiting, abuse tracking), then to the core services (license validation, device binding, sessions) and the data (row-level security). Monitoring covers all services. Admin tooling for admins and resellers reaches the core services by a separate path.",
           "caption": "Aegis at block level: two zones, one trust boundary, a separate admin path.",
           "width": 880,
           "height": 576
         },
         "list": [
-          "Native client. Runtime integrity checks, user-mode anti-debugging, thread monitoring and targeted wiping of sensitive buffers, on top of a custom packer, code virtualisation of the functions each developer picks, encryption at rest and polymorphic protection that changes with every build.",
-          "Session and authentication. Server-side licence validation and device binding, request checks, and encrypted, obfuscated traffic that only the inner server can decrypt.",
-          "Services and operations. Rate limiting, abuse tracking and IP allow-listing; row-level security policies on data access; separate tooling for admins and resellers; and my own monitoring tools, which detect attackers threatening Aegis and cut off their access before they get in. AI analyses the logs and classifies crack attempts, and countermeasures built on top respond to attackers in real time."
+          "Native client. Runtime integrity checks, user-mode anti-debugging, thread monitoring and targeted wiping of sensitive buffers, on top of a custom packer, code virtualization of the functions each developer picks, encryption at rest and polymorphic protection that changes with every build.",
+          "Session and authentication. Server-side license validation and device binding, request checks, and encrypted, obfuscated traffic that only the inner server can decrypt.",
+          "Services and operations. Rate limiting, abuse tracking and IP allow-listing; row-level security policies on data access; separate tooling for admins and resellers; and my own monitoring tools, which detect attackers threatening Aegis and cut off their access before they get in. AI analyzes the logs and classifies crack attempts, and countermeasures built on top respond to attackers in real time."
         ]
       },
       {
@@ -140,10 +140,10 @@
       {
         "heading": "Lessons",
         "list": [
-          "Put the authority on the server. Any local check can eventually be patched; a licence the server never validated stays worthless.",
+          "Put the authority on the server. Any local check can eventually be patched; a license the server never validated stays worthless.",
           "Pay people to attack your product. Paid pentesters and bug bounties are a more honest measure than my own confidence.",
-          "Assume attackers use AI, and use it back. In late 2025, highly skilled testers came at Aegis with AI, so the defence has to use it too.",
-          "Detection is part of the defence. Spotting an attacker early and cutting off their access is not an afterthought.",
+          "Assume attackers use AI, and use it back. In late 2025, highly skilled testers came at Aegis with AI, so the defense has to use it too.",
+          "Detection is part of the defense. Spotting an attacker early and cutting off their access is not an afterthought.",
           "Keep the cryptography standard and the claims honest. Well-known primitives, applied carefully, are easier to review and to migrate."
         ]
       },
@@ -153,9 +153,9 @@
           "None of these has a perfect answer. Each one is a choice made on purpose."
         ],
         "list": [
-          "Virtualisation costs performance. Virtualised code runs far slower than native code, and a virtualised render loop is something players feel at once. So developers choose which functions get virtualised: the code an attacker cares about, such as licence logic, rather than frame-critical code. The protection is then only as strong as those choices, which makes the defaults and the guidance in the app as important as the engine.",
+          "Virtualization costs performance. Virtualized code runs far slower than native code, and a virtualized render loop is something players feel at once. So developers choose which functions get virtualized: the code an attacker cares about, such as license logic, rather than frame-critical code. The protection is then only as strong as those choices, which makes the defaults and the guidance in the app as important as the engine.",
           "Anti-debug has to be weighed against false positives. A player's PC runs plenty of legitimate software, and a protection that misreads it hurts a paying customer, not a cracker. Every detection is a balance between how much it protects and what a wrong call would cost in crashes, support and refunds. A protection product that generates refunds has failed even if it was never cracked.",
-          "A licence-server incident must not lock out paying players. Server-side enforcement is what makes key sharing expensive, but it also puts the server in the path of someone launching a game they paid for. Aegis rotates licence checks across servers, so during an incident, players who have already activated keep playing.",
+          "A license-server incident must not lock out paying players. Server-side enforcement is what makes key sharing expensive, but it also puts the server in the path of someone launching a game they paid for. Aegis rotates license checks across servers, so during an incident, players who have already activated keep playing.",
           "Every build is unique. Protection is fully polymorphic: no two builds share the same protected form, so work done against one release does not carry over to the next. The price is that a protected build cannot be regenerated from recorded inputs. Uniqueness was the priority, and each build is treated as the one artefact it is."
         ]
       },
@@ -164,13 +164,13 @@
         "body": [
           "I was the founder and security engineer. From May 2018 to October 2026, I designed and built the native engine, the licensing server and the app, with help from a few engineers in my network, and coordinated 4 resellers in France, Asia and the US through admin and reseller tooling.",
           "In the later years, a team that small covering native code, a backend and a desktop app needed AI-assisted development to keep pace, and guardrails. When it helped, I worked with coding agents inside an early private version of my own harness, the one now open source as Claude Code Harness Pro Max. That meant hooks that block destructive commands and leaked secrets, written plans before changes, tests first, and nothing counted as done until a test or build had run.",
-          "That discipline matters more in security code than anywhere else. A subtle bug in a licence check is a free copy of the game, and a subtle bug in an anti-debug check is a crash on a customer's machine. The agents made code cheap to write. Reviews, tests and checks against real builds decided what shipped."
+          "That discipline matters more in security code than anywhere else. A subtle bug in a license check is a free copy of the game, and a subtle bug in an anti-debug check is a crash on a customer's machine. The agents made code cheap to write. Reviews, tests and checks against real builds decided what shipped."
         ]
       },
       {
         "heading": "Result",
         "body": [
-          "More than 3,000 end-user licence activations, across games from mid-size studios shipping on Steam and from independent developers. The product runs end to end: protect a build, ship it, then activate and manage licences."
+          "More than 3,000 end-user license activations, across games from mid-size studios shipping on Steam and from independent developers. The product runs end to end: protect a build, ship it, then activate and manage licenses."
         ]
       },
       {
@@ -179,7 +179,7 @@
           "These are the engineering questions I would put first on a product like this, whoever builds it:"
         ],
         "list": [
-          "Measure the cost of each protection layer on representative games early, so guidance on what to virtualise rests on data.",
+          "Measure the cost of each protection layer on representative games early, so guidance on what to virtualize rests on data.",
           "Treat false-positive reports from developers as a first-class input, alongside new detections.",
           "Write down and test how the product behaves when a server-side dependency fails, before the first incident rather than after it."
         ]

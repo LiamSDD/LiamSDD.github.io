@@ -20,7 +20,7 @@
       "numbers": [
         {
           "value": "3,000+",
-          "label": "licence activations"
+          "label": "license activations"
         },
         {
           "value": "7",
@@ -46,11 +46,11 @@
             "Aegis protects games and desktop apps against cracking and key sharing. A developer drops in an unprotected build and it comes out with licensing and anti-tamper built in, with checks verified on the server so there is nothing local to patch out."
           ],
           "list": [
-            "Licence check",
+            "License check",
             "Hardware lock",
             "Anti-debug",
             "Integrity hash",
-            "Code virtualisation",
+            "Code virtualization",
             "String encryption",
             "Packing"
           ]
@@ -58,9 +58,9 @@
         {
           "heading": "Security",
           "body": [
-            "The client is treated as untrusted and the server holds the authority. On the client, the native C++ runtime adds integrity checks, user-mode anti-debugging, thread monitoring and targeted wiping of sensitive buffers, on top of a custom packer, code virtualisation of the functions each developer picks, encryption at rest and polymorphic protection that changes with every build.",
-            "On the server: licence validation and device binding, request checks, rate limiting, abuse tracking, IP allow-listing, row-level security on data access, encrypted, obfuscated traffic that only the inner server can decrypt, and server rotation so activated players keep playing through an incident. The cryptography is classical: elliptic-curve key agreement (X25519 and P-256), HMAC-based key derivation with separate encryption and authentication keys, a MAC checked before any decryption, KMAC and SHA-512.",
-            "Paid pentesters and bug bounties tested it. In late 2025 and early 2026, highly skilled pentesters used AI against the infrastructure, and it held up. I use AI on the defence side too: to analyse logs, classify crack attempts, review code and fuzz, with countermeasures built on top that respond to attackers in real time. My own monitoring tools detect attackers threatening Aegis and cut off their access before they get in."
+            "The client is treated as untrusted and the server holds the authority. On the client, the native C++ runtime adds integrity checks, user-mode anti-debugging, thread monitoring and targeted wiping of sensitive buffers, on top of a custom packer, code virtualization of the functions each developer picks, encryption at rest and polymorphic protection that changes with every build.",
+            "On the server: license validation and device binding, request checks, rate limiting, abuse tracking, IP allow-listing, row-level security on data access, encrypted, obfuscated traffic that only the inner server can decrypt, and server rotation so activated players keep playing through an incident. The cryptography is classical: elliptic-curve key agreement (X25519 and P-256), HMAC-based key derivation with separate encryption and authentication keys, a MAC checked before any decryption, KMAC and SHA-512.",
+            "Paid pentesters and bug bounties tested it. In late 2025 and early 2026, highly skilled pentesters used AI against the infrastructure, and it held up. I use AI on the defense side too: to analyze logs, classify crack attempts, review code and fuzz, with countermeasures built on top that respond to attackers in real time. My own monitoring tools detect attackers threatening Aegis and cut off their access before they get in."
           ]
         },
         {
@@ -72,7 +72,7 @@
         {
           "heading": "Outcome",
           "body": [
-            "More than 3,000 end-user licence activations, across mid-size studios shipping on Steam and independent developers. The source is private."
+            "More than 3,000 end-user license activations, across mid-size studios shipping on Steam and independent developers. The source is private."
           ]
         }
       ],
@@ -342,7 +342,7 @@
         {
           "heading": "What it does",
           "body": [
-            "One hub for growing an audience and turning it into customers. The AI copilot analyses what content performs, plans and schedules posts, and automates the marketing and sales work that usually needs several separate tools."
+            "One hub for growing an audience and turning it into customers. The AI copilot analyzes what content performs, plans and schedules posts, and automates the marketing and sales work that usually needs several separate tools."
           ],
           "list": [
             "The AI Content Assistant writes the caption and the hashtags.",

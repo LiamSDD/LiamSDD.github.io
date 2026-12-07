@@ -1,8 +1,8 @@
 {
   "_help": "Textes de l'interface en français. Mêmes clés que en.json. Les textes des projets sont dans data/projects.json, champ \"fr\" de chaque projet.",
   "meta": {
-    "title": "LiamSDD · Ingénieur sécurité applicative et infrastructure augmentée par l'IA",
-    "description": "LiamSDD, ingénieur sécurité applicative et infrastructure augmentée par l'IA (Cyber Security · AI Engineer) : 8 ans à concevoir et défendre un produit commercial de protection logicielle et de licences, côté client comme côté serveur, éprouvé par des pentesteurs rémunérés, des bug bounties et des attaques assistées par l'IA. Disponible en télétravail, UE ou Canada.",
+    "title": "LiamSDD · Ingénieur sécurité applicative et infrastructure · Défense renforcée par des agents IA de pointe",
+    "description": "LiamSDD, ingénieur sécurité applicative et infrastructure, défense renforcée par des agents IA de pointe (Cyber Security · AI Engineer) : 8 ans à concevoir et défendre un produit commercial de protection logicielle et de licences, côté client comme côté serveur, éprouvé par des pentesteurs rémunérés, des bug bounties et des attaques assistées par l'IA. Disponible en télétravail, UE ou Canada.",
     "project": "{name} · LiamSDD",
     "notFound": "Page introuvable · LiamSDD",
     "article": "{title} · LiamSDD"
@@ -23,7 +23,7 @@
     "status1": "Disponible",
     "status2": "Basé en France",
     "status3": "Full remote",
-    "role1": "Ingénieur sécurité applicative et infrastructure augmentée par l'IA",
+    "role1": "Ingénieur sécurité applicative et infrastructure · Défense renforcée par des agents IA de pointe",
     "role2": "Cyber Security · AI Engineer",
     "lede": "Je protège serveurs, infrastructures commerciales et logiciels contre tous les attaquants aguerris, assistés par l'IA ou non. De 2018 à 2026, j'ai conçu, lancé et défendu Aegis, éprouvé par des pentesteurs rémunérés, des bug bounties et des attaques assistées par l'IA.",
     "demo": "Essayer la démo Delegate",
@@ -85,7 +85,7 @@
     "Article": "Article"
   },
   "footer": {
-    "meta": "Ingénieur sécurité applicative et infrastructure augmentée par l'IA · Cyber Security · AI Engineer. Disponible : basé en France, télétravail, UE ou Canada.",
+    "meta": "Ingénieur sécurité applicative et infrastructure · Défense renforcée par des agents IA de pointe · Cyber Security · AI Engineer. Disponible : basé en France, télétravail, UE ou Canada.",
     "github": "GitHub",
     "source": "Code source de ce site",
     "note": "HTML et CSS statiques. Aucun traceur, aucun cookie."
